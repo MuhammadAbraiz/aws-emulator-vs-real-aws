@@ -10,6 +10,17 @@ from botocore.exceptions import ClientError
 from app.storage import DocumentStore
 from app.target import make_clients, target
 from scripts.stack import STACK
+from tests.known_failures import KNOWN_FAILURES
+
+
+def pytest_collection_modifyitems(items):
+    """In emulator CI, expect the known failures. If one starts passing, CI fails."""
+    if os.environ.get("EXPECT_KNOWN_FAILURES") != "1" or os.environ.get("TARGET") != "emulator":
+        return
+    for item in items:
+        if item.name in KNOWN_FAILURES:
+            item.add_marker(pytest.mark.xfail(
+                strict=True, raises=AssertionError, reason=KNOWN_FAILURES[item.name]))
 
 
 def clean(message):
