@@ -1,0 +1,5 @@
+CorsControlBucket      AWS::S3::Bucket          CREATE_COMPLETE  FOUND
+DocumentsBucket        AWS::S3::Bucket          CREATE_COMPLETE  FOUND
+DocumentsBucketPolicy  AWS::S3::BucketPolicy    CREATE_COMPLETE  MISSING
+MetadataTable          AWS::DynamoDB::Table     CREATE_COMPLETE  FOUND
+ThrottleAlarm          AWS::CloudWatch::Alarm   CREATE_COMPLETE  FOUND

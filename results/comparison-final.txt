@@ -1,0 +1,38 @@
+test                                                    emulator-run-5    emulator-run-6    emulator-run-7    aws-run-4         aws-run-5         aws-run-6         
+test_save_and_read_back                                 pass              pass              pass              pass              pass              pass              
+test_duplicate_does_not_overwrite                       pass              pass              pass              pass              pass              pass              
+test_only_one_parallel_save_wins                        pass              pass              pass              pass              pass              pass              
+test_s3_if_none_match_blocks_overwrite                  pass              pass              pass              pass              pass              pass              
+test_scan_pagination_returns_every_item                 pass              pass              pass              pass              pass              pass              
+test_get_missing_object                                 pass              pass              pass              pass              pass              pass              
+test_head_missing_object                                pass              pass              pass              pass              pass              pass              
+test_range_past_end_of_object                           pass              pass              pass              pass              pass              pass              
+test_wrong_content_md5                                  pass              pass              pass              pass              pass              pass              
+test_empty_partition_key                                pass              pass              pass              pass              pass              pass              
+test_item_over_400_kb                                   pass              pass              pass              pass              pass              pass              
+test_reserved_word_in_expression                        pass              pass              pass              pass              pass              pass              
+test_missing_table                                      pass              pass              pass              pass              pass              pass              
+test_deny_policy_is_attached                            pass              pass              pass              pass              pass              pass              
+test_read_outside_denied_prefix_works                   pass              pass              pass              pass              pass              pass              
+test_bucket_policy_blocks_read                          pass              pass              pass              pass              pass              pass              
+test_policy_blocks_upload_without_encryption_header     pass              pass              pass              pass              pass              pass              
+test_policy_allows_upload_with_encryption_header        pass              pass              pass              pass              pass              pass              
+test_stack_says_everything_is_complete                  pass              pass              pass              pass              pass              pass              
+test_table_is_active_and_on_demand                      pass              pass              pass              pass              pass              pass              
+test_cors_from_template_is_applied                      FAIL              FAIL              FAIL              pass              pass              pass              
+test_control_cors_set_through_s3_api                    pass              pass              pass              pass              pass              pass              
+test_alarm_from_template_exists                         pass              pass              pass              pass              pass              pass              
+test_control_alarm_set_through_cloudwatch_api           pass              pass              pass              pass              pass              pass              
+test_allowed_pattern_rejects_bad_value[w64]             FAIL              FAIL              FAIL              pass              pass              pass              
+test_allowed_pattern_rejects_bad_value[ww]              FAIL              FAIL              FAIL              pass              pass              pass              
+test_allowed_pattern_rejects_bad_value[az1000]          FAIL              FAIL              FAIL              pass              pass              pass              
+test_control_allowed_pattern[small-bad]                 pass              pass              pass              pass              pass              pass              
+test_control_allowed_pattern[w64-valid]                 pass              pass              pass              pass              pass              pass              
+test_control_allowed_pattern[ww-valid]                  pass              pass              pass              pass              pass              pass              
+test_control_allowed_pattern[az1000-valid]              pass              pass              pass              pass              pass              pass              
+emulator-run-5: 27 passed, 4 failed
+emulator-run-6: 27 passed, 4 failed
+emulator-run-7: 27 passed, 4 failed
+aws-run-4: 31 passed, 0 failed
+aws-run-5: 31 passed, 0 failed
+aws-run-6: 31 passed, 0 failed

@@ -1,0 +1,5 @@
+aws-cli/2.42.5 Python/3.14.10 Linux/[kernel] exe/aarch64.ubuntu.24
+Python 3.12.3
+boto3==1.44.13
+botocore==1.44.13
+pytest==9.2.0

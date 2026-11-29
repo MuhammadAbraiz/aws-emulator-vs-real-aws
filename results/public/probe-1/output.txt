@@ -1,0 +1,12 @@
+emulator: emu-vs-aws-docs CREATE_COMPLETE
+1. policy physical ID == bucket name: False
+   policy physical ID: emu-vs-aws-docs-DocumentsBucketPolicy-514468A7BEDA
+2. is the bucket policy the cause of the 403?
+   denied/a, stack policy                     403 AccessDenied: User: arn:aws:iam::000000000000:user/emulator is not authorized to perform: s3:GetObject on resource: "arn:aws:s3:::emu-vs-aws-docs-documentsbucket-d6784277bd9e/denied/a" with an explicit deny in a resource-based policy
+   allowed/a, stack policy                    OK
+   denied/a, policy deleted                   OK
+   denied/a, policy moved to allowed/*        OK
+   allowed/a, policy moved to allowed/*       403 AccessDenied: User: arn:aws:iam::000000000000:user/emulator is not authorized to perform: s3:GetObject on resource: "arn:aws:s3:::emu-vs-aws-docs-documentsbucket-d6784277bd9e/allowed/a" with an explicit deny in a resource-based policy
+   denied/a, original policy restored         403 AccessDenied: User: arn:aws:iam::000000000000:user/emulator is not authorized to perform: s3:GetObject on resource: "arn:aws:s3:::emu-vs-aws-docs-documentsbucket-d6784277bd9e/denied/a" with an explicit deny in a resource-based policy
+3. credentials type: user/emulator
+emulator: emu-vs-aws-docs deleted

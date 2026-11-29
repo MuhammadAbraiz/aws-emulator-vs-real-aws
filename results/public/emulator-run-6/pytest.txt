@@ -1,0 +1,73 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- [project]/.venv/bin/python
+rootdir: [project]
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 31 items
+
+tests/test_1_functional.py::test_save_and_read_back PASSED               [  3%]
+tests/test_1_functional.py::test_duplicate_does_not_overwrite PASSED     [  6%]
+tests/test_1_functional.py::test_only_one_parallel_save_wins PASSED      [  9%]
+tests/test_1_functional.py::test_s3_if_none_match_blocks_overwrite PASSED [ 12%]
+tests/test_1_functional.py::test_scan_pagination_returns_every_item PASSED [ 16%]
+tests/test_2_errors.py::test_get_missing_object PASSED                   [ 19%]
+tests/test_2_errors.py::test_head_missing_object PASSED                  [ 22%]
+tests/test_2_errors.py::test_range_past_end_of_object PASSED             [ 25%]
+tests/test_2_errors.py::test_wrong_content_md5 PASSED                    [ 29%]
+tests/test_2_errors.py::test_empty_partition_key PASSED                  [ 32%]
+tests/test_2_errors.py::test_item_over_400_kb PASSED                     [ 35%]
+tests/test_2_errors.py::test_reserved_word_in_expression PASSED          [ 38%]
+tests/test_2_errors.py::test_missing_table PASSED                        [ 41%]
+tests/test_3_authorization.py::test_deny_policy_is_attached PASSED       [ 45%]
+tests/test_3_authorization.py::test_read_outside_denied_prefix_works PASSED [ 48%]
+tests/test_3_authorization.py::test_bucket_policy_blocks_read PASSED     [ 51%]
+tests/test_3_authorization.py::test_policy_blocks_upload_without_encryption_header PASSED [ 54%]
+tests/test_3_authorization.py::test_policy_allows_upload_with_encryption_header PASSED [ 58%]
+tests/test_4_infrastructure.py::test_stack_says_everything_is_complete PASSED [ 61%]
+tests/test_4_infrastructure.py::test_table_is_active_and_on_demand PASSED [ 64%]
+tests/test_4_infrastructure.py::test_cors_from_template_is_applied FAILED [ 67%]
+tests/test_4_infrastructure.py::test_control_cors_set_through_s3_api PASSED [ 70%]
+tests/test_4_infrastructure.py::test_alarm_from_template_exists PASSED   [ 74%]
+tests/test_4_infrastructure.py::test_control_alarm_set_through_cloudwatch_api PASSED [ 77%]
+tests/test_4_infrastructure.py::test_allowed_pattern_rejects_bad_value[w64] FAILED [ 80%]
+tests/test_4_infrastructure.py::test_allowed_pattern_rejects_bad_value[ww] FAILED [ 83%]
+tests/test_4_infrastructure.py::test_allowed_pattern_rejects_bad_value[az1000] FAILED [ 87%]
+tests/test_4_infrastructure.py::test_control_allowed_pattern[small-bad] PASSED [ 90%]
+tests/test_4_infrastructure.py::test_control_allowed_pattern[w64-valid] PASSED [ 93%]
+tests/test_4_infrastructure.py::test_control_allowed_pattern[ww-valid] PASSED [ 96%]
+tests/test_4_infrastructure.py::test_control_allowed_pattern[az1000-valid] PASSED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_cors_from_template_is_applied ______________________
+tests/test_4_infrastructure.py:43: in test_cors_from_template_is_applied
+    assert isinstance(got, list) and {k: got[0].get(k) for k in RULES} == RULES
+E   AssertionError: assert (False)
+E    +  where False = isinstance('NoSuchCORSConfiguration', list)
+_________________ test_allowed_pattern_rejects_bad_value[w64] __________________
+tests/test_4_infrastructure.py:107: in test_allowed_pattern_rejects_bad_value
+    assert got == "REJECTED"
+E   AssertionError: assert 'ACCEPTED' == 'REJECTED'
+E     
+E     - REJECTED
+E     + ACCEPTED
+__________________ test_allowed_pattern_rejects_bad_value[ww] __________________
+tests/test_4_infrastructure.py:107: in test_allowed_pattern_rejects_bad_value
+    assert got == "REJECTED"
+E   AssertionError: assert 'ACCEPTED' == 'REJECTED'
+E     
+E     - REJECTED
+E     + ACCEPTED
+________________ test_allowed_pattern_rejects_bad_value[az1000] ________________
+tests/test_4_infrastructure.py:107: in test_allowed_pattern_rejects_bad_value
+    assert got == "REJECTED"
+E   AssertionError: assert 'ACCEPTED' == 'REJECTED'
+E     
+E     - REJECTED
+E     + ACCEPTED
+- generated xml file: [project]/results/raw/emulator-run-6/junit.xml -
+=========================== short test summary info ============================
+FAILED tests/test_4_infrastructure.py::test_cors_from_template_is_applied - A...
+FAILED tests/test_4_infrastructure.py::test_allowed_pattern_rejects_bad_value[w64]
+FAILED tests/test_4_infrastructure.py::test_allowed_pattern_rejects_bad_value[ww]
+FAILED tests/test_4_infrastructure.py::test_allowed_pattern_rejects_bad_value[az1000]
+======================== 4 failed, 27 passed in 24.69s =========================

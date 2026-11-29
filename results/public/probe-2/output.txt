@@ -1,0 +1,15 @@
+emulator: emu-vs-aws-docs CREATE_COMPLETE
+CorsControlBucket      AWS::S3::Bucket          CREATE_COMPLETE  FOUND
+DocumentsBucket        AWS::S3::Bucket          CREATE_COMPLETE  FOUND
+DocumentsBucketPolicy  AWS::S3::BucketPolicy    CREATE_COMPLETE  FOUND
+MetadataTable          AWS::DynamoDB::Table     CREATE_COMPLETE  FOUND
+ThrottleAlarm          AWS::CloudWatch::Alarm   CREATE_COMPLETE  FOUND
+before exit=0
+deleted the alarm and the bucket policy directly
+CorsControlBucket      AWS::S3::Bucket          CREATE_COMPLETE  FOUND
+DocumentsBucket        AWS::S3::Bucket          CREATE_COMPLETE  FOUND
+DocumentsBucketPolicy  AWS::S3::BucketPolicy    CREATE_COMPLETE  MISSING
+MetadataTable          AWS::DynamoDB::Table     CREATE_COMPLETE  FOUND
+ThrottleAlarm          AWS::CloudWatch::Alarm   CREATE_COMPLETE  MISSING
+after exit=1
+emulator: emu-vs-aws-docs deleted

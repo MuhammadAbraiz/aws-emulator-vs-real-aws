@@ -1,0 +1,18 @@
+{"code": "PreconditionFailed", "status": 412, "target": "emulator", "test": "test_s3_if_none_match_blocks_overwrite"}
+{"found": 5, "more_than_one_page": true, "target": "emulator", "test": "test_scan_pagination_returns_every_item"}
+{"code": "NoSuchKey", "status": 404, "target": "emulator", "test": "test_get_missing_object"}
+{"code": "404", "status": 404, "target": "emulator", "test": "test_head_missing_object"}
+{"code": "InvalidRange", "status": 416, "target": "emulator", "test": "test_range_past_end_of_object"}
+{"code": "BadDigest", "status": 400, "target": "emulator", "test": "test_wrong_content_md5"}
+{"code": "ValidationException", "status": 400, "target": "emulator", "test": "test_empty_partition_key"}
+{"code": "ValidationException", "status": 400, "target": "emulator", "test": "test_item_over_400_kb"}
+{"code": "ValidationException", "status": 400, "target": "emulator", "test": "test_reserved_word_in_expression"}
+{"code": "ResourceNotFoundException", "status": 400, "target": "emulator", "test": "test_missing_table"}
+{"action": "s3:GetObject", "effect": "Deny", "target": "emulator", "test": "test_deny_policy_is_attached"}
+{"code": "AccessDenied", "status": 403, "target": "emulator", "test": "test_bucket_policy_blocks_read"}
+{"resources": {"CorsControlBucket": "CREATE_COMPLETE", "DocumentsBucket": "CREATE_COMPLETE", "DocumentsBucketPolicy": "CREATE_COMPLETE", "MetadataTable": "CREATE_COMPLETE", "ThrottleAlarm": "CREATE_COMPLETE"}, "target": "emulator", "test": "test_stack_says_everything_is_complete"}
+{"cors": "NoSuchCORSConfiguration", "target": "emulator", "test": "test_cors_from_template_is_applied"}
+{"alarms_found": 1, "target": "emulator", "test": "test_alarm_from_template_exists"}
+{"pattern": "^\\w{1,64}$", "result": "ACCEPTED", "target": "emulator", "test": "test_allowed_pattern_rejects_bad_value[w64]"}
+{"pattern": "^\\w\\w$", "result": "ACCEPTED", "target": "emulator", "test": "test_allowed_pattern_rejects_bad_value[ww]"}
+{"pattern": "^[a-z]{1,1000}$", "result": "ACCEPTED", "target": "emulator", "test": "test_allowed_pattern_rejects_bad_value[az1000]"}

@@ -1,0 +1,8 @@
+Version: 1.0.826
+Release date: 2026.11.29
+Commit: fe1d7240af277505f2cd5af52665a527af08d263
+aws-cli/2.42.5 Python/3.14.10 Linux/[kernel] exe/aarch64.ubuntu.24
+Python 3.12.3
+boto3==1.44.13
+botocore==1.44.13
+pytest==9.2.0

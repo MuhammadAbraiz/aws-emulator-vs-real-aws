@@ -1,0 +1,3 @@
+Version: 1.0.826
+Release date: 2026.11.29
+Commit: fe1d7240af277505f2cd5af52665a527af08d263

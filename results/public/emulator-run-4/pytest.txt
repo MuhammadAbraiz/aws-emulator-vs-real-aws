@@ -1,0 +1,71 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- [project]/.venv/bin/python
+rootdir: [project]
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 29 items
+
+tests/test_1_functional.py::test_save_and_read_back PASSED               [  3%]
+tests/test_1_functional.py::test_duplicate_does_not_overwrite PASSED     [  6%]
+tests/test_1_functional.py::test_only_one_parallel_save_wins PASSED      [ 10%]
+tests/test_1_functional.py::test_s3_if_none_match_blocks_overwrite PASSED [ 13%]
+tests/test_1_functional.py::test_scan_pagination_returns_every_item PASSED [ 17%]
+tests/test_2_errors.py::test_get_missing_object PASSED                   [ 20%]
+tests/test_2_errors.py::test_head_missing_object PASSED                  [ 24%]
+tests/test_2_errors.py::test_range_past_end_of_object PASSED             [ 27%]
+tests/test_2_errors.py::test_wrong_content_md5 PASSED                    [ 31%]
+tests/test_2_errors.py::test_empty_partition_key PASSED                  [ 34%]
+tests/test_2_errors.py::test_item_over_400_kb PASSED                     [ 37%]
+tests/test_2_errors.py::test_reserved_word_in_expression PASSED          [ 41%]
+tests/test_2_errors.py::test_missing_table PASSED                        [ 44%]
+tests/test_3_authorization.py::test_deny_policy_is_attached PASSED       [ 48%]
+tests/test_3_authorization.py::test_read_outside_denied_prefix_works PASSED [ 51%]
+tests/test_3_authorization.py::test_bucket_policy_blocks_read PASSED     [ 55%]
+tests/test_3_authorization.py::test_policy_blocks_upload_without_encryption_header PASSED [ 58%]
+tests/test_3_authorization.py::test_policy_allows_upload_with_encryption_header PASSED [ 62%]
+tests/test_4_infrastructure.py::test_stack_says_everything_is_complete PASSED [ 65%]
+tests/test_4_infrastructure.py::test_table_is_active_and_on_demand PASSED [ 68%]
+tests/test_4_infrastructure.py::test_cors_from_template_is_applied FAILED [ 72%]
+tests/test_4_infrastructure.py::test_control_cors_set_through_s3_api PASSED [ 75%]
+tests/test_4_infrastructure.py::test_alarm_from_template_exists PASSED   [ 79%]
+tests/test_4_infrastructure.py::test_control_alarm_set_through_cloudwatch_api PASSED [ 82%]
+tests/test_4_infrastructure.py::test_allowed_pattern_rejects_bad_value[w64] FAILED [ 86%]
+tests/test_4_infrastructure.py::test_allowed_pattern_rejects_bad_value[ww] FAILED [ 89%]
+tests/test_4_infrastructure.py::test_allowed_pattern_rejects_bad_value[az1000] FAILED [ 93%]
+tests/test_4_infrastructure.py::test_control_allowed_pattern[small-bad] PASSED [ 96%]
+tests/test_4_infrastructure.py::test_control_allowed_pattern[large-valid] PASSED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_cors_from_template_is_applied ______________________
+tests/test_4_infrastructure.py:40: in test_cors_from_template_is_applied
+    assert isinstance(got, list) and {k: got[0].get(k) for k in RULES} == RULES
+E   AssertionError: assert (False)
+E    +  where False = isinstance('NoSuchCORSConfiguration', list)
+_________________ test_allowed_pattern_rejects_bad_value[w64] __________________
+tests/test_4_infrastructure.py:99: in test_allowed_pattern_rejects_bad_value
+    assert got == "REJECTED"
+E   AssertionError: assert 'ACCEPTED' == 'REJECTED'
+E     
+E     - REJECTED
+E     + ACCEPTED
+__________________ test_allowed_pattern_rejects_bad_value[ww] __________________
+tests/test_4_infrastructure.py:99: in test_allowed_pattern_rejects_bad_value
+    assert got == "REJECTED"
+E   AssertionError: assert 'ACCEPTED' == 'REJECTED'
+E     
+E     - REJECTED
+E     + ACCEPTED
+________________ test_allowed_pattern_rejects_bad_value[az1000] ________________
+tests/test_4_infrastructure.py:99: in test_allowed_pattern_rejects_bad_value
+    assert got == "REJECTED"
+E   AssertionError: assert 'ACCEPTED' == 'REJECTED'
+E     
+E     - REJECTED
+E     + ACCEPTED
+- generated xml file: [project]/results/raw/emulator-run-4/junit.xml -
+=========================== short test summary info ============================
+FAILED tests/test_4_infrastructure.py::test_cors_from_template_is_applied - A...
+FAILED tests/test_4_infrastructure.py::test_allowed_pattern_rejects_bad_value[w64]
+FAILED tests/test_4_infrastructure.py::test_allowed_pattern_rejects_bad_value[ww]
+FAILED tests/test_4_infrastructure.py::test_allowed_pattern_rejects_bad_value[az1000]
+======================== 4 failed, 25 passed in 16.65s =========================

@@ -1,0 +1,4 @@
+stacks: none
+buckets: none
+tables: none
+alarms: none
