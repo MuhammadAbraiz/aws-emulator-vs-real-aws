@@ -20,6 +20,7 @@ can reuse. See [RESULTS.md](RESULTS.md) for the details and limits.
 | `app/target.py` | Stops the run if the target, endpoint or account is wrong |
 | `infra/template.yaml` | The stack used on both sides |
 | `tests/` | Normal use, errors, bucket policy and infrastructure settings |
+| `.github/workflows/emulator-tests.yml` | Runs the suite on the pinned emulator |
 | `scripts/verify_stack.py` | Checks that each resource in the stack exists |
 | `scripts/leftovers.py` | Fails if test resources are left behind |
 | `scripts/run-local.sh`, `scripts/run-aws.sh` | Run everything once, then clean up |
@@ -44,13 +45,21 @@ EMULATOR_ENV="$PWD/my-env.sh" OWNER_TAG=me scripts/run-local.sh my-run
 ```
 
 This starts a clean emulator, creates the stack, checks its resources, runs the tests, deletes the stack, checks for
-leftovers and stops the emulator. Any failure gives a non-zero exit code, so you can use it in CI. **On 1.0.826,
-27 tests pass and 4 fail, so the command exits with 1.** If you allow known failures, allow only those tests.
+leftovers and stops the emulator. Any failure gives a non-zero exit code. **On 1.0.826, 27 tests pass and 4 fail, so
+the command exits with 1.**
 
 - The emulator doesn't isolate the code it runs from your machine. Only run code you trust.
 - Don't use the emulator to test security.
 - `verify_stack.py` checks that resources exist, not that their settings are right. It would not catch the missing
   CORS rules, so test the settings your app needs too.
+
+## Run in CI
+`.github/workflows/emulator-tests.yml` runs on pull requests and pushes to `main`. It installs the pinned emulator
+after checking its hash, signature and signing key, then uses `run-local.sh`. It doesn't use AWS credentials.
+
+The workflow sets `EXPECT_KNOWN_FAILURES=1`. This marks the 4 tests in `tests/known_failures.py` as strict expected
+failures, each linked to its issue. The setting only works with the emulator, and only for failed assertions. **If one
+of these tests starts passing, CI fails.** Check the fix and remove its entry. Any other failure still fails the job.
 
 ## Run on AWS
 This creates real resources and can cost money. Read [AWS.md](AWS.md) first.

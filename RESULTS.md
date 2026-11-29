@@ -25,6 +25,10 @@ tests don't use it. The recorded observations matched across the 3 runs on each 
 - **Errors:** the other saved error messages matched once names and IDs were removed. The error tests check status and
   error codes. The suite doesn't compare full API responses.
 
+**Code changes since these runs:** the CI workflow, `tests/known_failures.py` and a hook in `tests/conftest.py` that
+does nothing unless `EXPECT_KNOWN_FAILURES=1`. `compare.py` now shows expected failures and skipped tests separately.
+The test checks, app and template haven't changed.
+
 ## Physical IDs
 [A report in the emulator repo](https://github.com/aws/aws-emulator/blob/v1.0.826/issues/things-that-do-not-work/20261111T003921Z-cloudformation-s3-sts-a-replaced-aws-s3-bucketpolicy.md)
 says AWS also uses `<stack>-<logical ID>-<suffix>` for bucket policies. All 6 AWS runs returned the bucket name instead.
