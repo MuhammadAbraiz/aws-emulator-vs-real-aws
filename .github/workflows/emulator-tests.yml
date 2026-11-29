@@ -1,0 +1,73 @@
+name: emulator-tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emulator-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EMULATOR_VERSION: 1.0.826
+      EMULATOR_SHA256: 3493e37f369948a8b39c1f2e9d2ce2bd62911fca0d947ce9737ea2d20421babf
+      EMULATOR_KEY: 98BCF336A3BE53B734E967C52E5BF49BD940F624
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install the pinned emulator
+        working-directory: ${{ runner.temp }}
+        run: |
+          base=https://downloads.aws.com
+          deb="aws-emulator_${EMULATOR_VERSION}-1_amd64.deb"
+          curl -fsSLO --retry 3 "$base/aws-emulator/packages/aws-emulator/LTS/$deb"
+          curl -fsSLO --retry 3 "$base/aws-emulator/packages/aws-emulator/LTS/$deb.sig"
+          curl -fsSL --retry 3 -o aws.asc "$base/keys/gpg/current.asc"
+          echo "$EMULATOR_SHA256  $deb" | sha256sum --check
+          export GNUPGHOME="$(mktemp -d)"
+          gpg --quiet --import aws.asc
+          gpg --status-fd 1 --verify "$deb.sig" "$deb" | grep -q "^\[GNUPG:\] VALIDSIG $EMULATOR_KEY "
+          sudo apt-get install -y "./$deb"
+          /opt/aws-emulator/bin/aws-emulator --version
+
+      - name: Install the test packages
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+          mkdir "$RUNNER_TEMP/emulator-home"
+          sed -e "s#EMU_BIN=/path/to/aws-emulator#EMU_BIN=/opt/aws-emulator/bin/aws-emulator#" \
+              -e "s#EMU_HOME=/path/to/empty/emulator-home#EMU_HOME=$RUNNER_TEMP/emulator-home#" \
+              emulator-env.example.sh > "$RUNNER_TEMP/ci-env.sh"
+
+      # run-local.sh starts the emulator, waits for its health check, then runs every step and cleans up.
+      - name: Run the suite
+        env:
+          EMULATOR_ENV: ${{ runner.temp }}/ci-env.sh
+          EXPECT_KNOWN_FAILURES: "1"
+          OWNER_TAG: ci
+        run: scripts/run-local.sh ci
+
+      - name: Save the results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: emulator-test-results
+          path: |
+            results/raw/ci/*.txt
+            results/raw/ci/junit.xml
+          if-no-files-found: warn
+          retention-days: 14
