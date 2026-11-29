@@ -1,0 +1,70 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Document store used by the emulator and real AWS tests
+Resources:
+  DocumentsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      CorsConfiguration:
+        CorsRules:
+          - AllowedMethods: [GET, PUT]
+            AllowedOrigins: ["http://localhost:3000"]
+            AllowedHeaders: ["*"]
+  # No CORS here. The tests set the same rules through the S3 API as a control.
+  CorsControlBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  # Blocks reads under denied/, and uploads under encrypted/ without the AES256 header.
+  # Deletes still work, so cleanup isn't blocked.
+  DocumentsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref DocumentsBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyReadsUnderDeniedPrefix
+            Effect: Deny
+            Principal: "*"
+            Action: s3:GetObject
+            Resource: !Sub "${DocumentsBucket.Arn}/denied/*"
+          - Sid: RequireAes256HeaderUnderEncryptedPrefix
+            Effect: Deny
+            Principal: "*"
+            Action: s3:PutObject
+            Resource: !Sub "${DocumentsBucket.Arn}/encrypted/*"
+            Condition:
+              StringNotEquals:
+                "s3:x-amz-server-side-encryption": AES256
+  MetadataTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: doc_id, AttributeType: S}]
+      KeySchema: [{AttributeName: doc_id, KeyType: HASH}]
+  ThrottleAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      Namespace: AWS/DynamoDB
+      MetricName: WriteThrottleEvents
+      Dimensions: [{Name: TableName, Value: !Ref MetadataTable}]
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+Outputs:
+  BucketName: {Value: !Ref DocumentsBucket}
+  ControlBucketName: {Value: !Ref CorsControlBucket}
+  TableName: {Value: !Ref MetadataTable}
+  AlarmName: {Value: !Ref ThrottleAlarm}

@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*-env.sh
+emulator.log
+# Raw results can include hostnames and local paths. Use scripts/export_results.py to make clean copies.
+results/raw/
