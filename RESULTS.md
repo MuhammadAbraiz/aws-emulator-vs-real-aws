@@ -29,6 +29,11 @@ tests don't use it. The recorded observations matched across the 3 runs on each 
 does nothing unless `EXPECT_KNOWN_FAILURES=1`. `compare.py` now shows expected failures and skipped tests separately.
 The test checks, app and template haven't changed.
 
+## CI mode
+A local run of commit `9b9ba95` on arm64 with `EXPECT_KNOWN_FAILURES=1` gave 27 passed and 4 xfailed, and exited with 0.
+There were no leftovers. See `results/public/local-ci-mode-run`. **The GitHub Actions workflow hasn't completed a run
+yet**, so its install steps and the x86_64 package haven't been tested there.
+
 ## Physical IDs
 [A report in the emulator repo](https://github.com/aws/aws-emulator/blob/v1.0.826/issues/things-that-do-not-work/20261111T003921Z-cloudformation-s3-sts-a-replaced-aws-s3-bucketpolicy.md)
 says AWS also uses `<stack>-<logical ID>-<suffix>` for bucket policies. All 6 AWS runs returned the bucket name instead.
