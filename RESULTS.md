@@ -31,8 +31,8 @@ The test checks, app and template haven't changed.
 
 ## CI mode
 A local run of commit `9b9ba95` on arm64 with `EXPECT_KNOWN_FAILURES=1` gave 27 passed and 4 xfailed, and exited with 0.
-There were no leftovers. See `results/public/local-ci-mode-run`. **The GitHub Actions workflow hasn't completed a run
-yet**, so its install steps and the x86_64 package haven't been tested there.
+There were no leftovers. See `results/public/local-ci-mode-run`. The GitHub Actions workflow then passed on an Ubuntu x86_64 runner
+([run 46318592613](https://github.com/MuhammadAbraiz/aws-emulator-vs-real-aws/actions/runs/46318592613)): 27 passed, 4 xfailed, no leftovers.
 
 ## Physical IDs
 [A report in the emulator repo](https://github.com/aws/aws-emulator/blob/v1.0.826/issues/things-that-do-not-work/20261111T003921Z-cloudformation-s3-sts-a-replaced-aws-s3-bucketpolicy.md)
@@ -43,8 +43,9 @@ bucket resource to use.
 
 ## Bucket policies
 The [security page](https://docs.aws.amazon.com/emulator/latest/userguide/security.html), read on 2026-11-29, says the
-emulator doesn't check S3 bucket policies and never denies a request signed with its own key. On 1.0.826, two Deny
-rules worked as expected, including for requests signed with that key. `probe-1` tested only the read rule: deleting,
+emulator doesn't check S3 bucket policies and never denies a request signed with its own key. On 1.0.826, my requests
+got `403 AccessDenied` in the two Deny scenarios I tested, including requests signed with that key. This is an
+observation from two scenarios on one version, not evidence that the emulator evaluates bucket policies correctly. `probe-1` tested only the read rule: deleting,
 moving and restoring the policy changed the result each time. It used an earlier template, before the second rule was
 added. [An earlier report](https://github.com/aws/aws-emulator/blob/v1.0.826/issues/things-that-do-not-work/20261103T040901Z-s3-10-net-new-root-causes-bucket-policy.md)
 already says the emulator reaches Deny rules but doesn't enforce some prefix conditions. **None of this makes the

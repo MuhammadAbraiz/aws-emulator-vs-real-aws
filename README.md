@@ -56,8 +56,9 @@ the command exits with 1.**
 ## Run in CI
 `.github/workflows/emulator-tests.yml` runs on pull requests and pushes to `main`. It installs the pinned emulator
 after checking its hash, signature and signing key, then uses `run-local.sh`. It doesn't use AWS credentials.
-**It hasn't completed a run on GitHub yet.** The same suite in CI mode on a local arm64 machine gave 27 passed and 4
-xfailed, and exited with 0 (`results/public/local-ci-mode-run`). That doesn't test the GitHub setup or the x86_64 package.
+**It passed on GitHub Actions** ([run 46318592613](https://github.com/MuhammadAbraiz/aws-emulator-vs-real-aws/actions/runs/46318592613), Ubuntu runner, x86_64 package): 27 passed, 4 xfailed,
+no leftovers. Separately, the same suite in CI mode on a local arm64 machine gave the same result and exited with 0
+(`results/public/local-ci-mode-run`).
 
 The workflow sets `EXPECT_KNOWN_FAILURES=1`. This marks the 4 tests in `tests/known_failures.py` as strict expected
 failures, each linked to its issue. The setting only works with the emulator, and only for failed assertions. **If one
